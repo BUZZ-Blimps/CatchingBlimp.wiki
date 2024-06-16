@@ -1,0 +1,1 @@
+This is the page dedicated to configuration of the whole system.
