@@ -1,1 +1,0 @@
-This is the page dedicated to the blimp core
