@@ -9,3 +9,5 @@ For specific information regarding any of these components that make up this Cat
 * [VisionModule](https://github.com/SWAMP-Blimps/VisionModule/wiki)
 * [TestBench](https://github.com/SWAMP-Blimps/TestBench/wiki)
 
+
+#### [Hardware Inventory List](https://docs.google.com/spreadsheets/d/18EJ5B1rbsY7g-ua44ZL7ou1OgajTPc0FAzBPRWwSJc8/edit?usp=sharing)
