@@ -55,6 +55,7 @@ sudo apt-get remove --purge '^cuda-.*'
 3. Install the 6.1 oem image:
 ```
 sudo apt-get install linux-image-6.1.0-1036-oem linux-tools-6.1.0-1036-oem
+sudo update-grub
 ```
 4. Reboot into the **GRUB Boot Loader Menu** and select **Advanced options for Ubuntu**
 5. Select the 6.1-oem kernel (non-recovery mode)
