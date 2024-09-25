@@ -89,9 +89,26 @@ sudo apt-get install linux-image-6.1.0-1036-oem linux-tools-6.1.0-1036-oem
 ```
 apt list --installed | grep nvidia
 ```
+and then manually running
+```
+apt remove --purge [PACKAGE_NAME]
+```
+on each entry that shows up in the list. Then run
+```
+apt install linux-headers-$(uname -r)
+```
+to grab the correct kernel headers.
+* A couple of changes are needed for step 10. Instead of installing nvidia-driver-555 using apt, simply run
+```
+ubuntu-drivers autoinstall
+```
+and then
+
+
 
 References:
 1. https://www.geekersdigest.com/how-to-downgrade-to-a-lower-kernel-version-in-ubuntu-linux/
 2. https://www.groovypost.com/howto/how-to-downgrade-the-kernel-in-ubuntu/
 3. https://launchpad.net/~canonical-kernel-team/+archive/ubuntu/ppa2
 4. https://ubuntuhandbook.org/index.php/2024/08/install-nvidia-555-ubuntu/
+5. https://ubuntu.com/server/docs/nvidia-drivers-installation
