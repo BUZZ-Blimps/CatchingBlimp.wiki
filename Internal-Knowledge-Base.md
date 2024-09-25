@@ -83,6 +83,8 @@ sudo apt-get install linux-image-6.1.0-1036-oem linux-tools-6.1.0-1036-oem
 	```
 	3. Reboot and then run `nvidia-smi` to ensure that the driver works as expected
 
+#### Updates if starting from fresh Ubuntu 22.04 LTS image
+
 References:
 1. https://www.geekersdigest.com/how-to-downgrade-to-a-lower-kernel-version-in-ubuntu-linux/
 2. https://www.groovypost.com/howto/how-to-downgrade-the-kernel-in-ubuntu/
