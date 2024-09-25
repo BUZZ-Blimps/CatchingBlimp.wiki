@@ -86,7 +86,9 @@ sudo apt-get install linux-image-6.1.0-1036-oem linux-tools-6.1.0-1036-oem
 #### Updates if starting from fresh Ubuntu 22.04 LTS image
 * If Dell BIOS 1.17+ is installed, the laptop will crash immediately upon boot, so recovery mode will be needed until the final step. But, it ships with Kernel 6.8.0-45 so most of the steps still apply. Just run everything from the root shell after enabling networking and (ideally) plugging in an ethernet cable connected to the internet.
 * In addition to step 2, **all** installed NVIDIA components must be purged from the system. You can do this by running
-`apt list --installed | grep nvidia`
+```
+apt list --installed | grep nvidia
+```
 
 References:
 1. https://www.geekersdigest.com/how-to-downgrade-to-a-lower-kernel-version-in-ubuntu-linux/
