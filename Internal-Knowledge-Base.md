@@ -38,3 +38,53 @@ sudo rm -rf /usr/local/share/opencv4
 
 sudo apt-get install --reinstall libopencv-contrib4.5d libopencv-core4.5d
 ```
+
+
+### G16 Laptop Ubuntu BIOS and Drivers Compatibility Fix
+1. Add the PPA repository for the 6.1 oem image:
+``` 
+sudo add-apt-repository ppa:canonical-kernel-team/ppa2
+sudo apt update
+```
+2. Remove old NVIDIA drivers:
+```
+sudo apt-get remove --purge '^nvidia-.*'
+sudo apt-get remove --purge '^libnvidia-.*'
+sudo apt-get remove --purge '^cuda-.*'
+```
+3. Install the 6.1 oem image:
+```
+sudo apt-get install linux-image-6.1.0-1036-oem linux-tools-6.1.0-1036-oem
+```
+4. Reboot into the **GRUB Boot Loader Menu** and select **Advanced options for Ubuntu**
+5. Select the 6.1-oem kernel (non-recovery mode)
+6. Once booted, you will have to clean up a few files and packages from the previous kernel:
+	1. First, run `uname -r` to confirm that you are using the correct kernel
+	2. Find the other installed linux kernels using `dpkg –list|grep linux-image`
+	3. Then run the following to remove said previous kernel:
+	```
+	sudo apt remove linux-image-6.8.0-45-generic linux-headers-6.8.0-45-generic
+	sudo apt autoremove --purge
+	```
+	Where 6.8.0-45-generic is to be replaced with the version to remove 
+7. Next, run `sudo update-grub` to reflect these changes.
+8. Further, reboot the laptop making sure that 6.1 is now the only option (or 1 of 2~3) in the GRUB advanced boot options.
+9. Boot up back into Ubuntu
+10. Add NVIDIA driver back:
+	1. Update PPA repos:
+	```
+	sudo apt update && sudo apt upgrade -y
+	sudo add-apt-repository ppa:graphics-drivers/ppa
+	sudo apt update
+	``` 
+	2. Install the driver:
+	```
+	sudo apt install nvidia-driver-555
+	```
+	3. Reboot and then run `nvidia-smi` to ensure that the driver works as expected
+
+References:
+1. https://www.geekersdigest.com/how-to-downgrade-to-a-lower-kernel-version-in-ubuntu-linux/
+2. https://www.groovypost.com/howto/how-to-downgrade-the-kernel-in-ubuntu/
+3. https://launchpad.net/~canonical-kernel-team/+archive/ubuntu/ppa2
+4. https://ubuntuhandbook.org/index.php/2024/08/install-nvidia-555-ubuntu/
