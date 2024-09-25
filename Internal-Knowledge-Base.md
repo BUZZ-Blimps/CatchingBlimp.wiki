@@ -98,7 +98,7 @@ on each entry that shows up in the list. Once this is complete, run
 apt install linux-headers-$(uname -r)
 ```
 to grab the correct kernel headers.
-* A couple of changes are needed for step 10. Instead of installing nvidia-driver-555 using apt, simply run
+* A couple of changes are needed for Step 10. Instead of installing nvidia-driver-555 using apt, simply run
 ```
 ubuntu-drivers autoinstall
 ```
