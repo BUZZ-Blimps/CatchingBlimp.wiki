@@ -101,7 +101,7 @@ apt install linux-headers-$(uname -r)
 to grab the correct kernel headers.
 * ~~A couple of changes are needed for Step 10. Instead of installing nvidia-driver-555 using apt, simply run~~
 ```
-~~ubuntu-drivers autoinstall~~
+ubuntu-drivers autoinstall [just kidding, this is still broken :(]
 ```
 Finally, we're going to blacklist the nouveau driver using
 ```
