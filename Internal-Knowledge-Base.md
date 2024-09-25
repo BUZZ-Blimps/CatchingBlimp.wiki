@@ -67,7 +67,7 @@ sudo update-grub
 	sudo apt remove linux-image-6.8.0-45-generic linux-headers-6.8.0-45-generic linux-tools=6.8.0-45-generic
 	sudo apt autoremove --purge
 	```
-	Where 6.8.0-45-generic is to be replaced with the version to remove 
+	Where 6.8.0-45-generic is to be replaced with the version to remove *THIS STEP IS VERY IMPORTANT SO MAKE SURE YOU REMOVE THE EXACT VERSION YOU PREVIOUSLY HAD ON THE LAPTOP*
 7. Next, run `sudo update-grub` to reflect these changes.
 8. Further, reboot the laptop making sure that 6.1 is now the only option (or 1 of 2~3) in the GRUB advanced boot options.
 9. Boot up back into Ubuntu
