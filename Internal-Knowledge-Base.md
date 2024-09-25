@@ -61,7 +61,7 @@ sudo update-grub
 5. Select the 6.1-oem kernel (non-recovery mode)
 6. Once booted, you will have to clean up a few files and packages from the previous kernel:
 	1. First, run `uname -r` to confirm that you are using the correct kernel
-	2. Find the other installed linux kernels using `dpkg –list|grep linux-image`
+	2. Find the other installed linux kernels using `dpkg --list 'linux-image-*' `
 	3. Then run the following to remove said previous kernel:
 	```
 	sudo apt remove linux-image-6.8.0-45-generic linux-headers-6.8.0-45-generic linux-tools-6.8.0-45-generic
