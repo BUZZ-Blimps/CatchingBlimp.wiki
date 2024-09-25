@@ -80,7 +80,7 @@ sudo update-grub
 	``` 
 	2. Install the driver:
 	```
-	sudo apt install nvidia-driver-555
+	sudo ubuntu-drivers autoinstall
 	```
 	3. Reboot and then run `nvidia-smi` to ensure that the driver works as expected
 
