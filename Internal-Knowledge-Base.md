@@ -93,7 +93,7 @@ and then manually running
 ```
 apt remove --purge [PACKAGE_NAME]
 ```
-on each entry that shows up in the list. Then run
+on each entry that shows up in the list. Once this is complete, run
 ```
 apt install linux-headers-$(uname -r)
 ```
@@ -102,9 +102,13 @@ to grab the correct kernel headers.
 ```
 ubuntu-drivers autoinstall
 ```
-and then
-
-
+Finally, we're going to blacklist the nouveau driver using
+```
+bash -c "echo blacklist nouveau > /etc/modprobe.d/blacklist-nvidia-nouveau.conf"
+bash -c "echo options nouveau modeset=0 >> /etc/modprobe.d/blacklist-nvidia-nouveau.conf"
+update-initramfs -u
+```
+Reboot and check `nvidia-smi` as before.
 
 References:
 1. https://www.geekersdigest.com/how-to-downgrade-to-a-lower-kernel-version-in-ubuntu-linux/
@@ -112,3 +116,4 @@ References:
 3. https://launchpad.net/~canonical-kernel-team/+archive/ubuntu/ppa2
 4. https://ubuntuhandbook.org/index.php/2024/08/install-nvidia-555-ubuntu/
 5. https://ubuntu.com/server/docs/nvidia-drivers-installation
+6. https://askubuntu.com/questions/1436576/2nd-monitor-not-detected
