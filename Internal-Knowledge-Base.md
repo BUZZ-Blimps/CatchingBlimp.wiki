@@ -64,7 +64,7 @@ sudo update-grub
 	2. Find the other installed linux kernels using `dpkg –list|grep linux-image`
 	3. Then run the following to remove said previous kernel:
 	```
-	sudo apt remove linux-image-6.8.0-45-generic linux-headers-6.8.0-45-generic linux-tools=6.8.0-45-generic
+	sudo apt remove linux-image-6.8.0-45-generic linux-headers-6.8.0-45-generic linux-tools-6.8.0-45-generic
 	sudo apt autoremove --purge
 	```
 	Where 6.8.0-45-generic is to be replaced with the version to remove *THIS STEP IS VERY IMPORTANT SO MAKE SURE YOU REMOVE THE EXACT VERSION YOU PREVIOUSLY HAD ON THE LAPTOP*
